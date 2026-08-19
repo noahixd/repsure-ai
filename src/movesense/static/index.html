@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="th" data-bs-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="RepSure AI — real-time exercise rep counter">
+    <title>RepSure AI · Rep Counter</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets/app.css">
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container app-container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#" aria-label="RepSure home">
+          <span class="brand-mark">R</span><span>RepSure <strong>AI</strong></span>
+        </a>
+        <div class="d-flex align-items-center gap-2">
+          <span class="status-dot" id="statusDot"></span>
+          <span class="small fw-semibold" id="connectionStatus">พร้อมเริ่ม</span>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container app-container py-4 py-lg-5">
+      <header class="mb-4 mb-lg-5">
+        <span class="eyebrow">REAL-TIME AI COACH</span>
+        <h1 class="display-5 fw-bold mt-2 mb-2">นับทุกครั้งที่คุณขยับ</h1>
+        <p class="lead text-secondary mb-0">เปิดกล้อง เลือกท่า แล้วเริ่มออกกำลังกายได้เลย</p>
+      </header>
+
+      <section class="row g-4 align-items-stretch">
+        <div class="col-lg-8">
+          <div class="camera-card h-100">
+            <div class="camera-toolbar">
+              <div><span class="camera-title">Live camera</span><span class="camera-hint" id="cameraHint">กล้องยังไม่เปิด</span></div>
+              <span class="badge rounded-pill" id="poseBadge">NO POSE</span>
+            </div>
+            <div class="video-stage">
+              <video id="camera" autoplay muted playsinline></video>
+              <div class="empty-camera" id="emptyCamera">
+                <div class="camera-icon">◎</div>
+                <h2>พร้อมเริ่มเมื่อคุณพร้อม</h2>
+                <p>วางกล้องให้เห็นร่างกายตั้งแต่ศีรษะถึงข้อเท้า</p>
+              </div>
+              <div class="tracking-frame" id="trackingFrame" aria-hidden="true"></div>
+            </div>
+            <canvas id="captureCanvas" hidden></canvas>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <aside class="control-card h-100 d-flex flex-column">
+            <div class="mb-4">
+              <label for="exercise" class="form-label small text-uppercase fw-bold text-secondary">เลือกท่า</label>
+              <select class="form-select form-select-lg" id="exercise">
+                <option value="squat">Squat</option>
+                <option value="lunge">Lunge</option>
+                <option value="jumping_jack">Jumping Jack</option>
+              </select>
+            </div>
+            <div class="rep-display text-center py-3">
+              <span class="rep-label">จำนวนครั้ง</span>
+              <strong class="rep-number" id="repCount">0</strong>
+              <span class="phase-chip" id="phase">READY</span>
+            </div>
+            <div class="feedback-box my-4">
+              <span class="feedback-label">คำแนะนำ</span>
+              <p id="feedback">เปิดกล้องและยืนให้เต็มเฟรม</p>
+            </div>
+            <div class="metrics-row mb-4">
+              <div><span>Confidence</span><strong id="confidence">—</strong></div>
+              <div><span>Knee angle</span><strong id="kneeAngle">—</strong></div>
+              <div><span>Latency</span><strong id="latency">—</strong></div>
+            </div>
+            <div class="d-grid gap-2 mt-auto">
+              <button class="btn btn-primary btn-lg" id="startButton">เปิดกล้องและเริ่ม</button>
+              <div class="row g-2">
+                <div class="col"><button class="btn btn-light w-100" id="resetButton" disabled>เริ่มนับใหม่</button></div>
+                <div class="col"><button class="btn btn-light w-100" id="saveButton" disabled>บันทึกผล</button></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="tips-card mt-4">
+        <div class="tip-number">01</div><div><strong>ให้เห็นเต็มตัว</strong><span>ศีรษะถึงข้อเท้าต้องอยู่ในภาพ</span></div>
+        <div class="tip-number">02</div><div><strong>ยืนตรงก่อนเริ่ม</strong><span>ระบบใช้ท่ายืนเป็นค่าเริ่มต้น</span></div>
+        <div class="tip-number">03</div><div><strong>ทำท่าให้สุดช่วง</strong><span>ระบบนับเมื่อกลับสู่ท่าเริ่มต้น</span></div>
+      </section>
+    </main>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+      <div id="appToast" class="toast border-0 shadow" role="status" aria-live="polite"><div class="toast-body" id="toastMessage">บันทึกผลแล้ว</div></div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="/assets/app.js" defer></script>
+  </body>
+</html>
